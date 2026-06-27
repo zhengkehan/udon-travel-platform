@@ -1,0 +1,140 @@
+/* pages/order/order.wxss */
+
+.load-wrap { background: #f5f5f5; min-height: 100vh; padding-top: 20rpx; }
+
+.card { margin: 16rpx 20rpx; padding: 28rpx; background: #fff; border-radius: 20rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06); }
+
+.sk-card { padding: 28rpx; }
+
+.sk-line { height: 24rpx; background: #e8e8e8; border-radius: 6rpx; margin-bottom: 16rpx; }
+
+.sl1 { width: 75%; height: 32rpx; }
+
+.sl2 { width: 55%; }
+
+.err-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+
+.err-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+
+.err-title { font-size: 34rpx; font-weight: 600; color: #333; margin-bottom: 12rpx; }
+
+.err-btn { padding: 18rpx 64rpx; background: #667eea; color: #fff; border-radius: 36rpx; font-size: 28rpx; }
+
+.page { background: #f5f5f5; min-height: 100vh; padding-bottom: 160rpx; }
+
+.s-title { display: block; font-size: 30rpx; font-weight: 600; color: #333; margin-bottom: 24rpx; }
+
+/* 步骤 */
+.steps { display: flex; align-items: center; padding: 32rpx 60rpx; background: #fff; margin-bottom: 4rpx; }
+
+.step { display: flex; flex-direction: column; align-items: center; flex: 1; }
+
+.step-dot { width: 40rpx; height: 40rpx; line-height: 40rpx; text-align: center; border-radius: 50%; background: #e8e8e8; color: #999; font-size: 22rpx; font-weight: 700; margin-bottom: 8rpx; }
+
+.step-txt { font-size: 22rpx; color: #999; }
+
+.step-done .step-dot { background: #667eea; color: #fff; }
+
+.step-done .step-txt { color: #667eea; }
+
+.step-active .step-dot { background: #667eea; color: #fff; }
+
+.step-active .step-txt { color: #667eea; font-weight: 600; }
+
+.step-line { flex: 1; height: 2rpx; background: #e8e8e8; margin: 0 8rpx; margin-top: -24rpx; }
+
+/* 线路摘要 */
+.ls-tag { display: inline-block; font-size: 24rpx; color: #999; padding: 6rpx 16rpx; background: #f5f5f5; border-radius: 6rpx; margin-bottom: 16rpx; }
+
+.ls-name { display: block; font-size: 32rpx; font-weight: 600; color: #333; line-height: 1.4; margin-bottom: 10rpx; }
+
+.ls-date { font-size: 24rpx; color: #999; }
+
+/* 票种 */
+.ticket-row { display: flex; margin-bottom: 28rpx; }
+
+.to { flex: 1; padding: 24rpx 20rpx; border: 2rpx solid #efefef; border-radius: 12rpx; position: relative; margin-right: 16rpx; }
+
+.to:last-child { margin-right: 0; }
+
+.to-act { border-color: #667eea; background: #f8f7ff; }
+
+.to-label { font-size: 28rpx; font-weight: 600; color: #333; display: block; margin-bottom: 10rpx; }
+
+.to-price { font-size: 36rpx; font-weight: 700; color: #ff4d4f; display: block; }
+
+.to-ck { position: absolute; top: 0; right: 0; width: 48rpx; height: 48rpx; text-align: center; line-height: 48rpx; background: #667eea; color: #fff; font-size: 24rpx; border-radius: 0 12rpx 0 8rpx; }
+
+/* 数量 */
+.qty-row { display: flex; justify-content: space-between; align-items: center; }
+
+.qty-label { font-size: 26rpx; color: #666; }
+
+.qty-step { display: flex; align-items: center; }
+
+.qs-btn { width: 64rpx; height: 64rpx; display: flex; align-items: center; justify-content: center; background: #f5f5f5; font-size: 36rpx; color: #666; }
+
+.qs-btn:first-child { border-radius: 8rpx 0 0 8rpx; }
+
+.qs-btn:last-child { border-radius: 0 8rpx 8rpx 0; }
+
+.qs-dis { color: #ccc; }
+
+.qs-input { width: 96rpx; height: 64rpx; text-align: center; font-size: 32rpx; font-weight: 600; color: #333; background: #fafafa; border-left: 1rpx solid #e8e8e8; border-right: 1rpx solid #e8e8e8; }
+
+/* 表单 */
+.form-item { display: flex; align-items: center; padding: 14rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+
+.form-item:last-child { border-bottom: none; }
+
+.fi-label { width: 120rpx; font-size: 28rpx; color: #333; flex-shrink: 0; }
+
+.fi-wrap { flex: 1; display: flex; align-items: center; }
+
+.fi-input { flex: 1; height: 64rpx; font-size: 28rpx; color: #333; }
+
+.fi-clear { width: 40rpx; height: 40rpx; line-height: 40rpx; text-align: center; font-size: 24rpx; color: #999; background: #f0f0f0; border-radius: 50%; flex-shrink: 0; }
+
+.fi-hint { display: block; font-size: 22rpx; color: #ff4d4f; padding-top: 10rpx; }
+
+/* 明细 */
+.od-row { display: flex; align-items: center; padding: 8rpx 0; }
+
+.od-l { font-size: 26rpx; color: #666; flex: 1; }
+
+.od-m { font-size: 24rpx; color: #999; margin-right: 20rpx; }
+
+.od-p { font-size: 26rpx; color: #666; font-weight: 500; }
+
+.od-div { height: 1rpx; background: #e8e8e8; margin: 16rpx 0; }
+
+.od-total { justify-content: space-between; }
+
+.od-total .od-l { font-size: 30rpx; font-weight: 600; color: #333; }
+
+.od-tp { display: flex; align-items: baseline; }
+
+.od-sym { font-size: 28rpx; color: #ff4d4f; font-weight: 600; }
+
+.od-amt { font-size: 48rpx; color: #ff4d4f; font-weight: 700; line-height: 1; }
+
+.spacer { height: 20rpx; }
+
+/* 底栏 */
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 112rpx; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 24rpx; z-index: 99; }
+
+.bb-left { display: flex; flex-direction: column; }
+
+.bb-price { display: flex; align-items: baseline; }
+
+.bb-sym { font-size: 24rpx; color: #ff4d4f; font-weight: 600; }
+
+.bb-amt { font-size: 44rpx; color: #ff4d4f; font-weight: 700; line-height: 1; }
+
+.bb-hint { font-size: 22rpx; color: #999; margin-top: 4rpx; }
+
+.bb-btn { width: 340rpx; height: 80rpx; line-height: 80rpx; text-align: center; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-radius: 44rpx; font-size: 30rpx; font-weight: 600; border: none; margin: 0; padding: 0; }
+
+.bb-btn::after { border: none; }
+
+.bb-btn[disabled] { background: #ccc; color: #fff; }

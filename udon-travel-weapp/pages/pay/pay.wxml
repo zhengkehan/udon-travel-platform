@@ -1,0 +1,85 @@
+<!-- pages/pay/pay.wxml -->
+
+<!-- 支付面板 -->
+<view wx:if="{{!paid}}" class="page">
+
+  <view class="amt-head">
+    <text class="ah-label">待支付金额</text>
+    <view class="ah-price">
+      <text class="ah-sym">¥</text>
+      <text class="ah-val">{{totalAmount}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="info-row">
+      <text class="info-l">订单编号</text>
+      <text class="info-v mono">{{orderNo}}</text>
+    </view>
+    <view class="info-div"></view>
+    <view class="info-row">
+      <text class="info-l">支付方式</text>
+      <text class="info-v">微信支付</text>
+    </view>
+  </view>
+
+  <view class="cd-wrap">
+    <view class="cd-card {{expired ? 'cd-exp' : ''}}">
+      <text class="cd-icon">⏱️</text>
+      <text wx:if="{{!expired}}" class="cd-text">请在 <text class="cd-time">{{displayTime}}</text> 内完成支付</text>
+      <text wx:else class="cd-text">支付已超时，请重新下单</text>
+    </view>
+  </view>
+
+  <view class="pay-btn-area">
+    <button
+      class="pay-btn {{expired ? 'pay-dis' : ''}}"
+      bindtap="handlePay"
+      loading="{{paying}}"
+      disabled="{{paying || expired}}"
+    >
+      {{btnText}}
+    </button>
+  </view>
+
+  <text class="pay-hint">点击确认支付即模拟支付成功</text>
+
+</view>
+
+<!-- 支付成功 -->
+<view wx:else class="page succ-page">
+
+  <view class="succ-circle">
+    <text class="succ-check">✓</text>
+  </view>
+
+  <text class="succ-title">支付成功</text>
+
+  <view class="succ-price">
+    <text class="sp-sym">¥</text>
+    <text class="sp-val">{{totalAmount}}</text>
+  </view>
+
+  <view class="card succ-info">
+    <view class="info-row">
+      <text class="info-l">订单编号</text>
+      <text class="info-v mono">{{orderNo}}</text>
+    </view>
+    <view class="info-div"></view>
+    <view class="info-row">
+      <text class="info-l">支付时间</text>
+      <text class="info-v">刚刚</text>
+    </view>
+    <view class="info-div"></view>
+    <view class="info-row">
+      <text class="info-l">支付方式</text>
+      <text class="info-v">微信支付</text>
+    </view>
+  </view>
+
+  <view class="succ-btns">
+    <button class="sb-outline" bindtap="goHome">返回首页</button>
+    <button class="sb-primary" bindtap="goOrders">查看订单</button>
+  </view>
+
+</view>

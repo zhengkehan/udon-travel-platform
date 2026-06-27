@@ -1,0 +1,165 @@
+<!-- pages/detail/detail.wxml -->
+
+<!-- 加载 -->
+<view wx:if="{{loading}}" class="load-wrap">
+  <view class="sk-banner"></view>
+  <view class="card sk-block">
+    <view class="sk-line sl-t"></view>
+    <view class="sk-line sl-m"></view>
+    <view class="sk-line sl-s"></view>
+  </view>
+  <view class="card sk-block">
+    <view class="sk-line sl-t"></view>
+    <view class="sk-line sl-m"></view>
+  </view>
+</view>
+
+<!-- 错误 -->
+<view wx:elif="{{loadError}}" class="err-wrap">
+  <text class="err-icon">😵</text>
+  <text class="err-title">加载失败</text>
+  <text class="err-desc">请检查网络后重试</text>
+  <view class="err-btn" bindtap="retry">重新加载</view>
+</view>
+
+<!-- 内容 -->
+<view wx:else class="page">
+
+  <!-- 封面 -->
+  <view class="banner">
+    <image wx:if="{{line.coverImage}}" src="{{line.coverImage}}" mode="aspectFill" class="banner-img" bindtap="previewCover" />
+    <view wx:else class="banner-fb">
+      <text>🏞️</text>
+    </view>
+    <view class="banner-mask"></view>
+
+    <view class="btn-back" bindtap="goBack"><text>‹</text></view>
+    <view class="btn-fav" bindtap="toggleFavorite"><text>{{favorited ? '❤️' : '🤍'}}</text></view>
+    <button class="btn-share" open-type="share"><text>↗</text></button>
+
+    <view class="price-tag">
+      <text class="pt-sym">¥</text>
+      <text class="pt-val">{{ticketType === 1 ? line.adultPrice : line.childPrice}}</text>
+      <text class="pt-unit">/人</text>
+    </view>
+  </view>
+
+  <!-- 信息卡 -->
+  <view class="card info-card">
+    <view class="info-title">{{line.name}}</view>
+    <view class="info-tags">
+      <text class="it-purple">{{ticketType === 1 ? '成人票' : '儿童票'}}</text>
+      <text wx:if="{{line.stock > 0 && line.stock <= 20}}" class="it-red">仅剩 {{line.stock}} 张</text>
+      <text wx:elif="{{line.stock > 20}}" class="it-green">库存充足</text>
+      <text wx:else class="it-grey">已售罄</text>
+    </view>
+    <view class="info-grid">
+      <view wx:if="{{line.departureDate}}" class="ig-item">
+        <text>📅</text>
+        <view class="ig-col">
+          <text class="ig-l">出发日期</text>
+          <text class="ig-v">{{line.departureDate}}</text>
+        </view>
+      </view>
+      <view class="ig-item">
+        <text>🕐</text>
+        <view class="ig-col">
+          <text class="ig-l">行程天数</text>
+          <text class="ig-v">3 天 2 晚</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 票种 -->
+  <view class="card ticket-card">
+    <view class="sec-head">
+      <text class="sec-title">选择票种</text>
+      <text class="sec-hint">剩余 <text class="h-red">{{line.stock}}</text> 张</text>
+    </view>
+
+    <view class="ticket-row">
+      <view class="to {{ticketType === 1 ? 'to-act' : ''}}" data-type="1" bindtap="onTicketChange">
+        <view class="to-top">
+          <text class="to-label">🧑 成人票</text>
+          <text wx:if="{{ticketType === 1}}" class="to-check">✓</text>
+        </view>
+        <text class="to-price">¥{{line.adultPrice}}</text>
+        <text class="to-desc">12 周岁及以上</text>
+      </view>
+      <view class="to {{ticketType === 2 ? 'to-act' : ''}}" data-type="2" bindtap="onTicketChange">
+        <view class="to-top">
+          <text class="to-label">👶 儿童票</text>
+          <text wx:if="{{ticketType === 2}}" class="to-check">✓</text>
+        </view>
+        <text class="to-price">¥{{line.childPrice}}</text>
+        <text class="to-desc">2 ~ 11 周岁</text>
+      </view>
+    </view>
+
+    <view class="qty-row">
+      <text class="qty-label">购买数量</text>
+      <view class="qty-step">
+        <view class="qs-btn {{quantity <= 1 ? 'qs-dis' : ''}}" bindtap="onQtyMinus"><text>−</text></view>
+        <input class="qs-input" type="number" value="{{quantity}}" bindinput="onQtyInput" maxlength="3" />
+        <view class="qs-btn {{quantity >= line.stock ? 'qs-dis' : ''}}" bindtap="onQtyPlus"><text>+</text></view>
+      </view>
+    </view>
+
+    <view class="pd-row">
+      <text class="pd-l">{{ticketType === 1 ? '成人票' : '儿童票'}} ¥{{ticketType === 1 ? line.adultPrice : line.childPrice}}</text>
+      <text class="pd-v">× {{quantity}}</text>
+    </view>
+
+    <view class="total-row">
+      <text class="total-l">合计</text>
+      <view class="total-p">
+        <text class="tp-sym">¥</text>
+        <text class="tp-int">{{totalInt}}</text>
+        <text class="tp-dec">.{{totalDec}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 描述 -->
+  <view wx:if="{{line.description}}" class="card desc-card">
+    <view class="sec-head">
+      <text class="sec-title">📖 线路介绍</text>
+    </view>
+    <text class="desc-text">{{line.description}}</text>
+  </view>
+
+  <!-- 费用 -->
+  <view class="card fee-card">
+    <view class="sec-head">
+      <text class="sec-title">💰 费用说明</text>
+    </view>
+    <view class="fee-block">
+      <text class="fee-tag ft-in">费用包含</text>
+      <text class="fee-item">✓ 往返交通 / 酒店住宿 / 全程用餐</text>
+      <text class="fee-item">✓ 景点首道门票 / 导游服务</text>
+    </view>
+    <view class="fee-block">
+      <text class="fee-tag ft-ex">费用不含</text>
+      <text class="fee-item">✗ 个人消费 / 旅游意外险</text>
+    </view>
+  </view>
+
+  <view class="spacer"></view>
+
+  <!-- 底栏 -->
+  <view class="bottom-bar">
+    <view class="bb-left">
+      <view class="bb-price">
+        <text class="bb-sym">¥</text>
+        <text class="bb-int">{{bottomInt}}</text>
+        <text class="bb-dec">.{{bottomDec}}</text>
+      </view>
+      <text class="bb-desc">共 {{quantity}} 张 · {{bottomLabel}}</text>
+    </view>
+    <view class="bb-btn {{line.stock === 0 ? 'bb-dis' : ''}}" bindtap="goOrder">
+      {{line.stock === 0 ? '已售罄' : '立即预订'}}
+    </view>
+  </view>
+
+</view>

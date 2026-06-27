@@ -1,0 +1,98 @@
+<!-- pages/index/index.wxml -->
+<view class="page">
+
+  <!-- 搜索 & 筛选栏 -->
+  <view class="header-bar">
+    <view class="search-row">
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input
+          class="search-input"
+          placeholder="搜索线路名称"
+          value="{{keyword}}"
+          bindinput="onKeywordInput"
+          confirm-type="search"
+        />
+        <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearKeyword">✕</text>
+      </view>
+      <view class="filter-toggle {{filterVisible ? 'ft-active' : ''}} {{departureDate ? 'ft-has' : ''}}" bindtap="toggleFilter">
+        <text>📅</text>
+      </view>
+    </view>
+
+    <view class="filter-row {{filterVisible ? 'fr-show' : ''}}">
+      <picker mode="date" value="{{departureDate}}" start="2026-01-01" end="2027-12-31" bindchange="onDateChange">
+        <view class="date-picker">
+          <text class="date-label">{{dateLabel}}</text>
+          <text wx:if="{{departureDate}}" class="date-clear" bindtap="onClearDate">清除</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view wx:if="{{firstLoad}}" class="sk-wrap">
+    <block wx:for="{{3}}" wx:for-item="n" wx:key="*this">
+      <view class="card sk-card">
+        <view class="sk-cover"></view>
+        <view class="sk-info">
+          <view class="sk-line sk-l1"></view>
+          <view class="sk-line sk-l2"></view>
+          <view class="sk-line sk-l3"></view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 线路列表 -->
+  <view wx:elif="{{list.length > 0}}" class="line-list">
+    <view
+      wx:for="{{list}}" wx:key="id"
+      class="card lc"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+      hover-class="lc-hover"
+    >
+      <view class="lc-cover">
+        <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" lazy-load class="lc-img" />
+        <view wx:else class="lc-cover-fb">
+          <text>🏞️</text>
+        </view>
+        <view wx:if="{{item.stock > 0 && item.stock <= 10}}" class="lc-badge">仅剩 {{item.stock}} 张</view>
+        <view wx:if="{{item.stock === 0}}" class="lc-soldout">已售罄</view>
+      </view>
+      <view class="lc-info">
+        <view class="lc-name">{{item.name}}</view>
+        <view wx:if="{{item.departureDate}}" class="lc-meta">📅 {{item.departureDate}}</view>
+        <view class="lc-bottom">
+          <view class="lc-price">
+            <text class="lc-p-sym">¥</text>
+            <text class="lc-p-val">{{item.adultPrice}}</text>
+            <text class="lc-p-unit">起</text>
+          </view>
+          <view class="lc-right">
+            <text wx:if="{{item.stock > 0}}" class="lc-stock">余 {{item.stock}} 张</text>
+            <view class="lc-btn {{item.stock === 0 ? 'lc-btn-dis' : ''}}">
+              {{item.stock === 0 ? '已抢光' : '立即预订'}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部 -->
+  <view wx:if="{{!firstLoad}}" class="load-foot">
+    <text wx:if="{{loading}}" class="load-tip">加载中…</text>
+    <text wx:elif="{{finished && list.length > 0}}" class="load-tip lt-done">共 {{total}} 条线路</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!firstLoad && !loading && list.length === 0}}" class="empty">
+    <text class="empty-icon">🏞️</text>
+    <text class="empty-title">暂无线路</text>
+    <text class="empty-desc">{{keyword || departureDate ? '换个搜索条件试试' : '管理员正在上架中'}}</text>
+    <view wx:if="{{keyword}}" class="empty-btn" bindtap="onClearKeyword">清除搜索</view>
+  </view>
+
+</view>

@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Udon Travel Platform",
+    "description": "文旅平台接口测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:7001"
+    },
+    {
+      "key": "lineId",
+      "value": "替换为实际线路UUID"
+    },
+    {
+      "key": "userId",
+      "value": "替换为实际用户UUID"
+    }
+  ],
+  "item": [
+    {
+      "name": "小程序端",
+      "item": [
+        {
+          "name": "线路列表",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/app/line/list?page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["app", "line", "list"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "线路详情",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/app/line/detail?id={{lineId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["app", "line", "detail"],
+              "query": [
+                { "key": "id", "value": "{{lineId}}" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "创建订单",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/app/order/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["app", "order", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lineId\": \"{{lineId}}\",\n  \"userId\": \"{{userId}}\",\n  \"ticketType\": 1,\n  \"quantity\": 2,\n  \"contactName\": \"张三\",\n  \"contactPhone\": \"13800138000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "我的订单",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/app/order/my?userId={{userId}}&page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["app", "order", "my"],
+              "query": [
+                { "key": "userId", "value": "{{userId}}" },
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "10" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "管理端",
+      "item": [
+        {
+          "name": "线路列表（含下架）",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/admin/line/list?page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "line", "list"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "创建线路",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/line/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "line", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"桂林山水甲天下·3日精品游\",\n  \"description\": \"乘竹筏游漓江，看象鼻山，逛阳朔西街，赏龙脊梯田。\",\n  \"adultPrice\": 1280.00,\n  \"childPrice\": 680.00,\n  \"stock\": 100,\n  \"departureDate\": \"2026-08-15\",\n  \"coverImage\": \"https://cdn.udon-travel.com/images/guilin-cover.jpg\",\n  \"status\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "更新线路",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/line/update",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "line", "update"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{lineId}}\",\n  \"name\": \"桂林山水甲天下·3日精品游（更新版）\",\n  \"stock\": 200\n}"
+            }
+          }
+        },
+        {
+          "name": "删除线路",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/admin/line/delete?id={{lineId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "line", "delete"],
+              "query": [
+                { "key": "id", "value": "{{lineId}}" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "全部订单",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/admin/order/list?page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "order", "list"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "10" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+/* pages/pay/pay.wxss */
+
+.page { min-height: 100vh; background: #f5f5f5; }
+
+/* 金额头 */
+.amt-head {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 48rpx 0 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ah-label { font-size: 28rpx; color: rgba(255,255,255,0.8); margin-bottom: 12rpx; }
+
+.ah-price { display: flex; align-items: baseline; }
+
+.ah-sym { font-size: 40rpx; color: #fff; font-weight: 300; }
+
+.ah-val { font-size: 80rpx; color: #fff; font-weight: 700; line-height: 1; }
+
+/* 卡片 */
+.card { margin: 20rpx; padding: 0; background: #fff; border-radius: 20rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06); overflow: hidden; }
+
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 28rpx; }
+
+.info-l { font-size: 28rpx; color: #666; }
+
+.info-v { font-size: 28rpx; color: #333; font-weight: 500; }
+
+.mono { font-family: monospace; font-size: 24rpx; max-width: 380rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.info-div { height: 1rpx; background: #efefef; margin: 0 28rpx; }
+
+/* 倒计时 */
+.cd-wrap { padding: 0 20rpx; }
+
+.cd-card { display: flex; align-items: center; justify-content: center; padding: 24rpx; background: #fffbe6; border-radius: 20rpx; }
+
+.cd-exp { background: #fff2f0; }
+
+.cd-icon { font-size: 28rpx; }
+
+.cd-text { font-size: 26rpx; color: #666; }
+
+.cd-time { color: #ff4d4f; font-weight: 700; font-family: monospace; font-size: 28rpx; }
+
+/* 支付按钮 */
+.pay-btn-area { padding: 40rpx 20rpx 20rpx; }
+
+.pay-btn {
+  width: 100%; height: 96rpx; line-height: 96rpx;
+  background: linear-gradient(135deg, #ff4d4f, #ff7875);
+  color: #fff; border-radius: 48rpx; font-size: 34rpx; font-weight: 600;
+  border: none; margin: 0; padding: 0;
+}
+
+.pay-btn::after { border: none; }
+
+.pay-dis, .pay-btn[disabled] { background: #ccc; color: #fff; }
+
+.pay-hint { display: block; text-align: center; font-size: 24rpx; color: #999; padding-top: 8rpx; }
+
+/* 成功页 */
+.succ-page { display: flex; flex-direction: column; align-items: center; }
+
+.succ-circle {
+  width: 140rpx; height: 140rpx; border-radius: 50%;
+  background: linear-gradient(135deg, #52c41a, #73d13d);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 100rpx; margin-bottom: 32rpx;
+}
+
+.succ-check { font-size: 72rpx; color: #fff; font-weight: 700; }
+
+.succ-title { font-size: 40rpx; font-weight: 700; color: #52c41a; margin-bottom: 12rpx; }
+
+.succ-price { display: flex; align-items: baseline; margin-bottom: 40rpx; }
+
+.sp-sym { font-size: 36rpx; color: #ff4d4f; font-weight: 600; }
+
+.sp-val { font-size: 72rpx; color: #ff4d4f; font-weight: 700; line-height: 1; }
+
+.succ-info { width: calc(100% - 40rpx); margin-bottom: 48rpx; }
+
+.succ-btns { display: flex; width: calc(100% - 40rpx); }
+
+.sb-outline, .sb-primary {
+  flex: 1; height: 84rpx; line-height: 84rpx; border-radius: 42rpx;
+  font-size: 30rpx; font-weight: 500; border: none; margin: 0; padding: 0;
+}
+
+.sb-outline::after, .sb-primary::after { border: none; }
+
+.sb-outline { background: #f5f5f5; color: #333; margin-right: 24rpx; }
+
+.sb-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
